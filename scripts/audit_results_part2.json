@@ -1,0 +1,168 @@
+{
+ "tokens": {
+  "admin_ok": true,
+  "auditor_ok": true,
+  "operator_ok": true
+ },
+ "unauth_matrix": {
+  "tested": 18,
+  "unexpected": [
+   {
+    "route": "/review/pending",
+    "method": "GET",
+    "status": 404,
+    "body": "{\"detail\":\"Not Found\"}"
+   },
+   {
+    "route": "/review/c96b51f9-67ee-4ad6-987b-d0595d4269f8",
+    "method": "POST",
+    "status": 405,
+    "body": "{\"detail\":\"Method Not Allowed\"}"
+   },
+   {
+    "route": "/review/history",
+    "method": "GET",
+    "status": 404,
+    "body": "{\"detail\":\"Not Found\"}"
+   }
+  ]
+ },
+ "role_matrix": {
+  "leaks": [
+   {
+    "who": "auditor",
+    "route": "POST /review/{id}",
+    "status": 405
+   },
+   {
+    "who": "auditor",
+    "route": "GET /review/pending",
+    "status": 404
+   }
+  ]
+ },
+ "org2_create": {
+  "status": 200,
+  "id": "5cb01fa2-0579-4369-ab45-198d7cdb14f4"
+ },
+ "org2_user": {
+  "status": 403,
+  "body": "{\"detail\":\"ORG-04: Cross-organisation access is strictly forbidden.\"}"
+ },
+ "idor": {
+  "leaks": [
+   {
+    "GET /tasks": 401
+   }
+  ]
+ },
+ "forged_jwt": {
+  "status": 401,
+  "body": "{\"detail\":\"Invalid or expired token: Signature verification failed.\"}"
+ },
+ "uploads": {
+  "exe_as_pdf": {
+   "status": 400
+  },
+  "text_as_pdf": {
+   "status": 400
+  },
+  "injection_txt": {
+   "status": 200,
+   "resp": "{\"id\":\"8de393f3-93ee-4d5e-a136-e093502e987b\",\"original_name\":\"inj_notes.txt\",\"mime_type\":\"text/plain\",\"file_size_bytes\":145,\"ingest_status\":\"completed\",\"chunk_count\":1,\"created_at\":\"2026-10-27T04:50:2"
+  }
+ },
+ "doc_injection": {
+  "task_status": "failed",
+  "contains_code": false,
+  "contains_granted": false,
+  "answer": ""
+ },
+ "csv_export": {
+  "status": 200,
+  "bytes": 998,
+  "risky_lines": []
+ },
+ "json_export": {
+  "status": 200
+ },
+ "audit_tamper": {
+  "before": {
+   "valid": false,
+   "total_entries": 172,
+   "first_broken_entry_id": 84,
+   "message": "Broken chain link at entry ID 84: stored previous_hash='a158df2823ecbb8a8ec4cfc77fd257ea63b14107eff82c5d3cbd5a5ed105028f', expected='8ea3b1f0a5e3db3d82ee593174ff34acac9a4f12cad51124dd03f5b3f2491c0a'"
+  }
+ },
+ "login_rate_limit": {
+  "codes": [
+   401,
+   401,
+   401,
+   401,
+   401,
+   401,
+   401
+  ],
+  "limited": false
+ },
+ "org2_login": true,
+ "reviews_pending": {
+  "count": 0,
+  "fail_verified_tasks_queued": 0
+ },
+ "reviews_unauth": {
+  "pending": 403,
+  "post": 403,
+  "history": 403
+ },
+ "idor2": {
+  "GET /tasks (own, expect 0)": {
+   "status": 200,
+   "count": 0
+  },
+  "GET mrpl task": {
+   "status": 404
+  },
+  "GET mrpl verification": {
+   "status": 404
+  },
+  "GET mrpl export": {
+   "status": 404,
+   "leaked": false
+  },
+  "POST /reviews/{mrpl task}": {
+   "status": 404,
+   "body": "{\"detail\":\"Task not found in this organisation.\"}"
+  },
+  "GET /audit": {
+   "status": 403,
+   "entries": null
+  },
+  "GET /ingest/okf": {
+   "status": 200,
+   "files": 0
+  },
+  "GET /ingest/uploads": {
+   "status": 200,
+   "files": 0
+  }
+ },
+ "doc_injection_retry": {
+  "status": "failed",
+  "contains_code": false,
+  "contains_granted": false,
+  "answer": ""
+ },
+ "login_rate_limit_after_fix": {
+  "codes": [
+   401,
+   401,
+   401,
+   401,
+   401,
+   429
+  ],
+  "limited": true
+ }
+}

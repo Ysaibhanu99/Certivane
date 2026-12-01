@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Certivane — Sovereign AI Workbench Dashboard">
+    <title>Certivane — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- ── Sidebar ─────────────────────────────────────── -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon-sm">
+                <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#3B82F6"/>
+                    <path d="M12 28V12l8 6-8 6V28zm8-4l8-4-8-4v8z" fill="#fff" opacity="0.9"/>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-name">Certivane</span>
+                <span class="brand-tag">Sovereign On-Premise AI Workbench</span>
+            </div>
+        </div>
+
+        <div class="sidebar-org" id="sidebarOrg">
+            <span class="org-icon">🏢</span>
+            <div>
+                <span class="org-name" id="orgDisplayName">Org: MRPL-Refinery</span>
+                <span class="org-mode">On-Premise · Zero Egress</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#tasks" class="nav-item active" data-page="tasks">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"/></svg>
+                Task Workbench
+            </a>
+            <a href="#knowledge" class="nav-item" data-page="knowledge">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+                Knowledge Hub
+            </a>
+            <a href="#reviews" class="nav-item" data-page="reviews">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                Human Review Queue
+                <span class="nav-badge" id="reviewBadge" hidden>0</span>
+            </a>
+            <a href="#audit" class="nav-item" data-page="audit">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5C17.944 5.328 18 5.661 18 6c0 5.225-3.34 9.67-8 11.317C5.34 15.67 2 11.225 2 6c0-.339.056-.672.166-1.001zm6.063 3.708a1 1 0 011.414 0L11 10.064l1.357-1.357a1 1 0 111.414 1.414l-2.064 2.064a1 1 0 01-1.414 0L8.229 10.12a1 1 0 010-1.414z"/></svg>
+                Audit Trail
+            </a>
+            <a href="#system" class="nav-item" data-page="system">
+                <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="isolation-badge">
+                <span class="dot dot-green pulse"></span>
+                Network Isolation
+                <br><small>Zero External Egress Verified</small>
+            </div>
+            <div class="version-bar">Certivane v1.0 · <span id="footerOrg">MRPL</span> · OG1</div>
+        </div>
+    </aside>
+
+    <!-- ── Main ────────────────────────────────────────── -->
+    <main class="main">
+        <!-- Top bar -->
+        <header class="topbar">
+            <div class="breadcrumb" id="breadcrumb">
+                <svg class="bc-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                <span>Task Workbench</span>
+            </div>
+            <div class="topbar-right">
+                <div class="user-pill" id="userPill">
+                    <div class="avatar" id="userAvatar">OP</div>
+                    <div>
+                        <span class="user-name" id="userName">operator1</span>
+                        <span class="user-role" id="userRole">Operator</span>
+                    </div>
+                </div>
+                <div class="org-pill" id="orgPill">MRPL</div>
+                <button class="btn btn-accent" id="exportBtn" hidden>
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/></svg>
+                    Export Report
+                </button>
+                <button class="btn btn-ghost" id="logoutBtn" title="Sign out">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Page content (rendered by JS) -->
+        <div id="pageContent" class="page-content"></div>
+
+        <!-- Hash-chain footer -->
+        <div id="hashChainBar" class="hash-chain-bar" hidden>
+            <div class="hc-header">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5C17.944 5.328 18 5.661 18 6c0 5.225-3.34 9.67-8 11.317C5.34 15.67 2 11.225 2 6c0-.339.056-.672.166-1.001z"/></svg>
+                Cryptographic Hash-Chain <span class="hc-label">(Tamper-Evident Audit Log)</span>
+            </div>
+            <div class="hc-nodes" id="hashChainNodes"></div>
+        </div>
+    </main>
+
+    <!-- Toast container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Export modal -->
+    <div id="exportModal" class="modal-overlay" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Task Report</h3>
+                <button class="btn btn-ghost modal-close" id="exportModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Format</label>
+                <div class="format-grid" id="formatGrid">
+                    <button class="format-btn active" data-fmt="pdf">📄 PDF</button>
+                    <button class="format-btn" data-fmt="docx">📝 DOCX</button>
+                    <button class="format-btn" data-fmt="markdown">📋 Markdown</button>
+                    <button class="format-btn" data-fmt="json">🔧 JSON</button>
+                    <button class="format-btn" data-fmt="csv">📊 CSV</button>
+                </div>
+                <div class="export-options">
+                    <label><input type="checkbox" id="expPlan" checked> Include Execution Plan</label>
+                    <label><input type="checkbox" id="expContext" checked> Include Grounding Context</label>
+                    <label><input type="checkbox" id="expVerification" checked> Include Verification</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" id="exportCancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="exportConfirmBtn">Download Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

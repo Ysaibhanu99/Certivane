@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Certivane — a self-hosted agentic AI workbench. Local inference, verifiable answers, human review, and a tamper-evident audit chain. A personal curiosity project.">
+    <title>Certivane — Sovereign AI you can audit</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="Certivane home">
+            <svg class="brand-mark" width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#3B82F6"/>
+                <path d="M12 28V12l8 6-8 6V28zm8-4l8-4-8-4v8z" fill="#fff" opacity="0.92"/>
+            </svg>
+            <span class="brand-text">Certivane</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+            <a href="#how">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#roles">Roles</a>
+            <a class="btn btn-ghost nav-cta" href="launch.html">Launch demo</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- ── Hero ─────────────────────────────────────────────── -->
+    <section class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="dot dot-green pulse"></span> A personal build — not a hackathon submission</span>
+                <h1>AI that answers from your files — <span class="grad">and proves how.</span></h1>
+                <p class="lede">
+                    Certivane is a self-hosted agentic workbench. It retrieves evidence from your own
+                    knowledge base, reasons with a local model, checks the answer against your rules,
+                    waits for a human, and writes every step to a tamper-evident audit chain.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="launch.html">
+                        Launch the demo
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+                    </a>
+                    <a class="btn btn-outline" href="#architecture">
+                        See how it works
+                    </a>
+                </div>
+                <div class="hero-meta">
+                    <span><span class="dot dot-green"></span> Zero data egress</span>
+                    <span><span class="dot dot-blue"></span> Runs on CPU</span>
+                    <span><span class="dot dot-purple"></span> SHA-256 audit chain</span>
+                </div>
+            </div>
+
+            <!-- Workbench preview -->
+            <div class="preview-wrap">
+                <div class="preview-glow" aria-hidden="true"></div>
+                <div class="preview" role="img" aria-label="Preview of the Certivane task workbench showing a completed, verified task and its hash-chained audit entries.">
+                    <div class="preview-head">
+                        <div class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <span class="preview-title">task_workbench</span>
+                        <span class="pill pill-green"><span class="dot dot-green"></span> zero egress</span>
+                    </div>
+
+                    <div class="preview-body">
+                        <div class="preview-org">
+                            <span class="mono">ORG · MRPL-REFINERY</span>
+                            <span class="pill pill-muted">on-premise</span>
+                        </div>
+
+                        <div class="preview-task">
+                            <span class="preview-label">TASK</span>
+                            <p>Summarise the pump maintenance SOP and flag any gaps.</p>
+                        </div>
+
+                        <ol class="pipeline">
+                            <li class="done">
+                                <svg class="tick" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                                <div><b>Parallel retrieval</b><span class="mono">okf + pgvector · 5 chunks</span></div>
+                            </li>
+                            <li class="done">
+                                <svg class="tick" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                                <div><b>Trust re-rank</b><span class="mono">verified sources → +0.30</span></div>
+                            </li>
+                            <li class="done">
+                                <svg class="tick" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                                <div><b>Local synthesis</b><span class="mono">llama3.2 · cpu · 6.4s</span></div>
+                            </li>
+                            <li class="done verified">
+                                <svg class="tick" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                                <div><b>Deterministic verification</b><span class="mono">3/3 rules passed</span></div>
+                            </li>
+                            <li class="active">
+                                <span class="tick tick-wait" aria-hidden="true"></span>
+                                <div><b>Human review</b><span class="mono">awaiting operator approval</span></div>
+                            </li>
+                        </ol>
+
+                        <div class="preview-chain">
+                            <div class="chain-head">
+                                <span>HASH CHAIN</span>
+                                <span class="mono">appended</span>
+                            </div>
+                            <div class="chain-nodes" aria-hidden="true">
+                                <span class="mono">a91f…c04e</span>
+                                <i></i>
+                                <span class="mono">7c2e…91ab</span>
+                                <i></i>
+                                <span class="mono">e63d…f812</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="float-badge">
+                    <span class="dot dot-green pulse"></span> Verified before delivery
+                </div>
+            </div>
+        </div>
+
+        <div class="container stat-strip" aria-label="At a glance">
+            <div class="stat"><b>0</b><span>bytes sent to a cloud API</span></div>
+            <div class="stat"><b>5</b><span>export formats with provenance</span></div>
+            <div class="stat"><b>100%</b><span>actions audited, append-only</span></div>
+            <div class="stat"><b>1</b><span>deployment, many isolated orgs</span></div>
+        </div>
+    </section>
+
+    <!-- ── Why ──────────────────────────────────────────────── -->
+    <section class="section section-why">
+        <div class="container why-grid">
+            <div>
+                <span class="kicker">The problem</span>
+                <h2>Most AI workflows ask for blind trust. This one earns it.</h2>
+            </div>
+            <div class="why-points">
+                <div class="why-point">
+                    <h3>Cloud APIs are the wrong shape for private documents</h3>
+                    <p>Internal SOPs, maintenance records and incident notes do not belong on someone else's servers. Certivane runs the whole loop locally.</p>
+                </div>
+                <div class="why-point">
+                    <h3>Agents hallucinate, and nobody checks</h3>
+                    <p>Retrieval alone is not verification. Every answer is checked against deterministic rules before a person is asked to approve it.</p>
+                </div>
+                <div class="why-point">
+                    <h3>Audit logs are usually editable</h3>
+                    <p>Here each event is hash-chained in PostgreSQL. Change a row, and verification fails from that point forward.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── How it works ─────────────────────────────────────── -->
+    <section class="section" id="how">
+        <div class="container">
+            <div class="section-head">
+                <span class="kicker">How it works</span>
+                <h2>One loop, six checkpoints</h2>
+                <p>A task never jumps straight from a prompt to an answer. It passes through retrieval, verification, review and the ledger.</p>
+            </div>
+
+            <div class="steps">
+                <article class="step-card">
+                    <span class="step-num">01</span>
+                    <h3>Upload &amp; ingest</h3>
+                    <p>PDF, Markdown or plain text is parsed into atomic chunks, written as an OKF bundle, and embedded into pgvector.</p>
+                    <span class="step-tag mono">okf + embeddings</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-num">02</span>
+                    <h3>Retrieve in parallel</h3>
+                    <p>Keyword/link traversal over OKF runs at the same time as vector similarity search, then the two result sets are fused.</p>
+                    <span class="step-tag mono">parallel fusion</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-num">03</span>
+                    <h3>Re-rank by trust</h3>
+                    <p>Verified chunks get a score boost; high-trust sources get another. Every result carries its provenance.</p>
+                    <span class="step-tag mono">trust-weighted</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-num">04</span>
+                    <h3>Plan &amp; answer locally</h3>
+                    <p>Ollama drafts a structured plan and an answer, fully on the machine. No external model calls, CPU is enough.</p>
+                    <span class="step-tag mono">llama3.2 · moondream</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-num">05</span>
+                    <h3>Verify &amp; review</h3>
+                    <p>Pluggable rules check grounding, trust and citations. A person approves or rejects; overrides need a reason.</p>
+                    <span class="step-tag mono">human in the loop</span>
+                </article>
+                <article class="step-card">
+                    <span class="step-num">06</span>
+                    <h3>Deliver with proof</h3>
+                    <p>Output exports as PDF, DOCX, Markdown, JSON or CSV with a verifiable audit hash, and the ledger records the event.</p>
+                    <span class="step-tag mono">self-authenticating</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Features ─────────────────────────────────────────── -->
+    <section class="section section-features" id="features">
+        <div class="container">
+            <div class="section-head">
+                <span class="kicker">What it does</span>
+                <h2>Built for answers you can defend</h2>
+                <p>Five behaviours separate a demo from something you would actually run on internal knowledge.</p>
+            </div>
+
+            <div class="bento">
+                <article class="bento-card span-3">
+                    <div class="icon icon-blue">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM8 16a2 2 0 004 0H8z"/></svg>
+                    </div>
+                    <h3>Zero-egress inference</h3>
+                    <p>Ollama and PostgreSQL sit on an internal Docker network. The only published port is the app. The model, the documents and the answers stay on hardware you control.</p>
+                    <div class="code-line mono"><span class="c-green">$</span> docker inspect · no public interface · 0 outbound calls</div>
+                </article>
+
+                <article class="bento-card span-3">
+                    <div class="icon icon-cyan">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM13 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2z"/></svg>
+                    </div>
+                    <h3>Parallel Fusion retrieval</h3>
+                    <p>Two independent retrieval paths run concurrently — structured Markdown knowledge and vector similarity — then merge, deduplicate and re-rank with source trust signals.</p>
+                    <div class="code-line mono"><span class="c-cyan">okf</span> + <span class="c-purple">pgvector</span> → fused top-k <span class="c-muted">(k=5)</span></div>
+                </article>
+
+                <article class="bento-card span-2">
+                    <div class="icon icon-emerald">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                    </div>
+                    <h3>Deterministic verification</h3>
+                    <p>Outputs are checked against grounding, trust-level and citation rules. Failures are flagged with the rule and reason — and cannot reach delivery without a human override.</p>
+                </article>
+
+                <article class="bento-card span-2">
+                    <div class="icon icon-amber">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+                    </div>
+                    <h3>Human review by design</h3>
+                    <p>AI proposes, a person decides. Reviewers see the task, retrieved context, plan, output and verification result. Rejections require a written reason.</p>
+                </article>
+
+                <article class="bento-card span-2">
+                    <div class="icon icon-purple">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5C17.944 5.328 18 5.661 18 6c0 5.225-3.34 9.67-8 11.317C5.34 15.67 2 11.225 2 6c0-.339.056-.672.166-1.001zm6.063 3.708a1 1 0 011.414 0L11 10.064l1.357-1.357a1 1 0 111.414 1.414l-2.064 2.064a1 1 0 01-1.414 0L8.229 10.12a1 1 0 010-1.414z"/></svg>
+                    </div>
+                    <h3>Tamper-evident audit trail</h3>
+                    <p>Every upload, retrieval, plan, verification, review and delivery is SHA-256 hash-chained. One edited row breaks the chain, and the verifier says exactly where.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Architecture ─────────────────────────────────────── -->
+    <section class="section section-arch" id="architecture">
+        <div class="container arch-grid">
+            <div class="arch-copy">
+                <span class="kicker">Under the hood</span>
+                <h2>Boring infrastructure, on purpose</h2>
+                <p>
+                    No proprietary vector database, no managed inference layer. Certivane is assembled from
+                    pieces you can inspect and replace: FastAPI, PostgreSQL with pgvector, Ollama, plain
+                    Markdown, and a vanilla frontend.
+                </p>
+                <p>
+                    The whole stack starts with Docker Compose. Knowledge lives as Git-friendly files, and
+                    tenant data is separated by organisation schema and directory.
+                </p>
+
+                <div class="role-note">
+                    <span class="dot dot-green pulse"></span>
+                    <div>
+                        <b>Designed to be understood</b>
+                        <span>The point of this project was curiosity: build the trust layer, then be able to explain every part of it.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack-card">
+                <div class="stack-row">
+                    <span class="stack-label">API</span>
+                    <div class="chips"><span class="chip">FastAPI</span><span class="chip">Python</span><span class="chip">SQLAlchemy</span></div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Models</span>
+                    <div class="chips"><span class="chip">Ollama</span><span class="chip">llama3.2</span><span class="chip">nomic-embed-text</span><span class="chip">Moondream</span></div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Knowledge</span>
+                    <div class="chips"><span class="chip">OKF Markdown</span><span class="chip">pgvector</span><span class="chip">HNSW</span></div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Trust</span>
+                    <div class="chips"><span class="chip">Rule engine</span><span class="chip">SHA-256 chain</span><span class="chip">DB triggers</span></div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Output</span>
+                    <div class="chips"><span class="chip">PDF</span><span class="chip">DOCX</span><span class="chip">Markdown</span><span class="chip">JSON</span><span class="chip">CSV</span></div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Runtime</span>
+                    <div class="chips"><span class="chip">Docker</span><span class="chip">internal network</span><span class="chip">CPU-only</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Roles ────────────────────────────────────────────── -->
+    <section class="section" id="roles">
+        <div class="container">
+            <div class="section-head">
+                <span class="kicker">Who it's for</span>
+                <h2>Three roles, one shared record</h2>
+                <p>Certivane is for people who need AI over private knowledge and need to show their work afterwards.</p>
+            </div>
+
+            <div class="roles">
+                <article class="role-card">
+                    <div class="role-head"><span class="role-icon">A</span><h3>Org admin</h3></div>
+                    <p>Provision the organisation, upload and verify knowledge, set trust levels, and manage who gets access.</p>
+                    <ul>
+                        <li>Upload PDF / MD / TXT</li>
+                        <li>Mark chunks verified or trusted</li>
+                        <li>Manage users per organisation</li>
+                    </ul>
+                </article>
+                <article class="role-card highlighted">
+                    <div class="role-head"><span class="role-icon">O</span><h3>Operator</h3></div>
+                    <p>Submit tasks against internal knowledge, read the plan and grounded answer, then approve or reject with a reason.</p>
+                    <ul>
+                        <li>Run agent tasks</li>
+                        <li>Inspect retrieved sources</li>
+                        <li>Approve, reject, export</li>
+                    </ul>
+                </article>
+                <article class="role-card">
+                    <div class="role-head"><span class="role-icon">U</span><h3>Auditor</h3></div>
+                    <p>Read-only access to the ledger. Query events and verify the hash chain at any time — without being able to change anything.</p>
+                    <ul>
+                        <li>Filter audit events</li>
+                        <li>Verify chain integrity</li>
+                        <li>Review exports offline</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA ──────────────────────────────────────────────── -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-glow" aria-hidden="true"></div>
+                <span class="eyebrow"><span class="dot dot-green pulse"></span> Local demo · demo credentials · no signup</span>
+                <h2>Open the workbench.</h2>
+                <p>
+                    The demo is the real app running locally. Upload a document, submit a task,
+                    watch the pipeline, verify the chain. Nothing here is a mockup.
+                </p>
+                <div class="hero-actions center">
+                    <a class="btn btn-primary" href="launch.html">
+                        Launch the demo
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/></svg>
+                    </a>
+                    <a class="btn btn-outline" href="#" id="sourceLink" rel="noopener">
+                        View the source
+                    </a>
+                </div>
+                <p class="cta-foot mono">self-hosted · zero egress · human-approved · hash-chained</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <a href="#" class="brand">
+                <svg class="brand-mark" width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <rect width="40" height="40" rx="10" fill="#3B82F6"/>
+                    <path d="M12 28V12l8 6-8 6V28zm8-4l8-4-8-4v8z" fill="#fff" opacity="0.92"/>
+                </svg>
+                <span class="brand-text">Certivane</span>
+            </a>
+            <p>A sovereign, on-premise agentic AI workbench.</p>
+            <p class="footer-note">Built out of personal curiosity — not for SIH, not for a hackathon, and not a pitch deck.</p>
+        </div>
+
+        <div class="footer-links">
+            <div>
+                <span class="footer-head">Product</span>
+                <a href="#how">How it works</a>
+                <a href="#features">Features</a>
+                <a href="#architecture">Architecture</a>
+                <a href="launch.html">Launch demo</a>
+            </div>
+            <div>
+                <span class="footer-head">Project</span>
+                <a href="#" id="sourceLinkFoot" rel="noopener">Source repository</a>
+                <a href="/docs">API docs</a>
+                <a href="/health">Health</a>
+            </div>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>Certivane v1.0 · personal project</span>
+        <span class="mono">AI proposes. Rules check. Humans decide. The ledger remembers.</span>
+    </div>
+</footer>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

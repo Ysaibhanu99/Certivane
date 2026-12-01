@@ -1,0 +1,79 @@
+﻿# ─── Certivane Docker Compose ───
+# All containers run on an internal-only network (SEC-01).
+# Only the FastAPI backend is exposed to the host (SEC-04).
+
+services:
+  # ── FastAPI Backend (only exposed service) ──
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: certivane-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-certivane}
+      # No default: compose fails fast if .env doesn't provide credentials (SEC: no hardcoded secrets)
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-certivane}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set in .env}
+      - OLLAMA_HOST=http://ollama:11434
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+    volumes:
+      - okf-data:/data/orgs
+      - ./frontend:/app/frontend:ro
+    networks:
+      - certivane-internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    restart: unless-stopped
+
+  # ── PostgreSQL + pgvector ──
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: certivane-postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-certivane}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      - POSTGRES_DB=${POSTGRES_DB:-certivane}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./db/triggers.sql:/docker-entrypoint-initdb.d/02-triggers.sql:ro
+    networks:
+      - certivane-internal
+    # SEC-03: No port exposed to host
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-certivane}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Ollama (Local LLM Runtime) ──
+  ollama:
+    image: ollama/ollama:latest
+    container_name: certivane-ollama
+    volumes:
+      - ollama-models:/root/.ollama
+    networks:
+      - certivane-internal
+    # SEC-02: No port exposed to host
+    restart: unless-stopped
+
+# ── Internal-only network (SEC-01: zero egress) ──
+networks:
+  certivane-internal:
+    driver: bridge
+    internal: true
+
+# ── Persistent volumes ──
+volumes:
+  pg-data:
+  okf-data:
+  ollama-models:

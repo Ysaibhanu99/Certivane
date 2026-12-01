@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certivane — Sovereign AI. Verified locally. Trusted by design.</title>
+  <meta name="description" content="A self-hosted, air-gapped AI workbench that runs language models on your own hardware. Every answer is verified, human-approved, and audit-chained.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & tokens ─────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0E1116; --panel: #161B22; --border: #263042;
+      --text: #E6EDF3; --muted: #8B98A9;
+      --blue: #2F6BFF; --cyan: #22D3EE;
+      --green: #3DDC97; --red: #FF5C6C;
+      --gradient: linear-gradient(135deg, var(--blue), var(--cyan));
+      --font: 'Inter Tight', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --nav-h: 56px; --max-w: 1120px; --radius: 8px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--text);
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Focus ──────────────────────────────────────────── */
+    a:focus-visible, button:focus-visible, [contenteditable]:focus-visible {
+      outline: 2px solid var(--cyan); outline-offset: 2px;
+    }
+
+    /* ── Buttons ────────────────────────────────────────── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.5rem; background: var(--gradient);
+      color: #fff; font: 600 .9375rem var(--font);
+      border: none; border-radius: var(--radius);
+      cursor: pointer; text-decoration: none; transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .75rem 1.5rem; background: transparent;
+      color: var(--text); font: 600 .9375rem var(--font);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      cursor: pointer; text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--muted); background: var(--panel); }
+
+    /* ── Nav ────────────────────────────────────────────── */
+    .nav {
+      position: sticky; top: 0; z-index: 100; height: var(--nav-h);
+      display: flex; align-items: center;
+      background: rgba(14,17,22,.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .nav-wordmark {
+      font-weight: 700; font-size: 1.125rem; letter-spacing: -.02em;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .875rem;
+      transition: color .2s; font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .btn-nav-gh {
+      padding: .375rem 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text); text-decoration: none; font-size: .875rem; font-weight: 500;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-nav-gh:hover { border-color: var(--muted); background: var(--panel); }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero { padding: 7rem 0 4rem; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 700; letter-spacing: -.03em; line-height: 1.1;
+    }
+    .hero-line { overflow: hidden; display: block; }
+    .hero-line > span {
+      display: inline-block; transform: translateY(110%);
+      animation: mask-rise .7s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    .hero-line:nth-child(2) > span { animation-delay: .1s; }
+    @keyframes mask-rise { to { transform: translateY(0); } }
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { opacity: 0; animation: fade-up .6s ease forwards; }
+    .hero-sub:nth-of-type(1) { animation-delay: .25s; }
+    .hero-sub:nth-of-type(2) { animation-delay: .35s; }
+    .hero-sub:nth-of-type(3) { animation-delay: .45s; }
+    .hero-sub.chain-widget { animation-delay: .55s; }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .tagline { font-size: 1.25rem; color: var(--muted); margin-top: 1rem; }
+    .desc { color: var(--muted); max-width: 540px; margin-top: .75rem; font-size: .9375rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+    /* ── Chain widget ───────────────────────────────────── */
+    .chain-widget {
+      margin-top: 3rem; border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--panel); padding: 1.25rem 1.5rem; max-width: 900px;
+    }
+    .chain-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem;
+      padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border);
+    }
+    .chain-title { font-family: var(--mono); font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .chain-status {
+      font-family: var(--mono); font-size: .8125rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .chain-status.valid { color: var(--green); }
+    .chain-status.broken { color: var(--red); }
+    .chain-status-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+    }
+    .chain-blocks { display: flex; gap: 1rem; }
+    .chain-block {
+      flex: 1; min-width: 0;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: .875rem; background: var(--bg); position: relative;
+      transition: border-color .3s;
+    }
+    .chain-block::after {
+      content: '→'; position: absolute; right: -.75rem; top: 50%;
+      transform: translateX(50%) translateY(-50%);
+      color: var(--border); font-size: .875rem; z-index: 1;
+    }
+    .chain-block:last-child::after { display: none; }
+    .chain-block.valid { border-color: rgba(61,220,151,.35); }
+    .chain-block.broken { border-color: rgba(255,92,108,.45); }
+    .cb-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: .5rem;
+    }
+    .cb-label {
+      font-family: var(--mono); font-size: .6875rem;
+      text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+    }
+    .cb-badge {
+      font-family: var(--mono); font-size: .5625rem; font-weight: 500;
+      padding: 2px 6px; border-radius: 3px;
+    }
+    .chain-block.valid .cb-badge { background: rgba(61,220,151,.12); color: var(--green); }
+    .chain-block.broken .cb-badge { background: rgba(255,92,108,.12); color: var(--red); }
+    .cb-content {
+      font-family: var(--mono); font-size: .75rem; color: var(--text);
+      padding: .375rem .5rem; border: 1px solid var(--border); border-radius: 4px;
+      min-height: 2.25em; line-height: 1.5; background: transparent;
+      word-break: break-word;
+    }
+    .cb-content:focus { border-color: var(--cyan); }
+    .cb-hash {
+      font-family: var(--mono); font-size: .625rem; margin-top: .5rem;
+      word-break: break-all; color: var(--muted); transition: color .3s;
+    }
+    .chain-block.valid .cb-hash { color: var(--green); }
+    .chain-block.broken .cb-hash { color: var(--red); }
+    .chain-controls {
+      display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem;
+      padding-top: 1rem; border-top: 1px solid var(--border);
+    }
+    .chain-btn {
+      font-family: var(--mono); font-size: .75rem;
+      padding: .375rem .75rem; border: 1px solid var(--border); border-radius: 4px;
+      background: transparent; color: var(--muted); cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .chain-btn:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ── Features section ───────────────────────────────── */
+    .features-section { min-height: 450vh; padding-top: 6rem; position: relative; }
+    .features-heading {
+      font-size: .75rem; font-family: var(--mono); color: var(--muted);
+      text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2rem;
+    }
+    .features-wrap { display: flex; gap: 4rem; }
+    .features-nav {
+      position: sticky; top: calc(var(--nav-h) + 3rem);
+      width: 280px; flex-shrink: 0; height: fit-content;
+    }
+    .fn-list { list-style: none; }
+    .fn-item {
+      padding: .75rem 0 .75rem 1.25rem; border-left: 2px solid var(--border);
+      cursor: pointer; transition: border-color .3s, opacity .3s;
+      opacity: .45;
+    }
+    .fn-item.active {
+      border-image: var(--gradient) 1; opacity: 1;
+    }
+    .fn-item.done { opacity: .7; }
+    .fn-item.done .fn-check { opacity: 1; }
+    .fn-num {
+      font-family: var(--mono); font-size: .6875rem; color: var(--muted);
+      display: block; margin-bottom: .125rem;
+    }
+    .fn-name { font-size: .9375rem; font-weight: 600; display: block; }
+    .fn-check { font-size: .75rem; color: var(--green); opacity: 0; transition: opacity .3s; margin-left: .375rem; }
+
+    .features-stage {
+      flex: 1; min-width: 0;
+      position: sticky; top: calc(var(--nav-h) + 3rem);
+      height: calc(100vh - var(--nav-h) - 6rem);
+    }
+    .fp {
+      position: absolute; top: 0; left: 0; right: 0;
+      opacity: 0; filter: blur(4px); pointer-events: none;
+      transition: opacity .35s, filter .35s;
+    }
+    .fp.active { opacity: 1; filter: none; pointer-events: auto; }
+    .fp-mobile-head { display: none; }
+    .fp h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: .5rem; }
+    .fp-desc { color: var(--muted); font-size: .9375rem; margin-bottom: 1.5rem; max-width: 560px; }
+    .fp-code {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem 1.5rem; font-family: var(--mono); font-size: .8125rem;
+      line-height: 1.7; overflow-x: auto; white-space: pre; color: var(--text);
+    }
+    .fp-code .hi-green { color: var(--green); }
+    .fp-code .hi-red { color: var(--red); }
+    .fp-code .hi-muted { color: var(--muted); }
+    .fp-code .hi-cyan { color: var(--cyan); }
+    .fp-code .hi-blue { color: var(--blue); }
+
+    /* ── Architecture ───────────────────────────────────── */
+    .arch-section { padding: 6rem 0; }
+    .arch-section h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: .75rem; }
+    .arch-sub { color: var(--muted); font-size: .9375rem; margin-bottom: 3rem; max-width: 520px; }
+    .arch-boundary {
+      border: 1px dashed var(--border); border-radius: var(--radius);
+      padding: 2.5rem 2rem 2rem; position: relative;
+    }
+    .arch-boundary-label {
+      position: absolute; top: -0.6875rem; left: 1.5rem;
+      font-family: var(--mono); font-size: .6875rem; color: var(--muted);
+      background: var(--bg); padding: 0 .5rem; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .arch-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    }
+    .arch-node {
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 1rem; text-align: center; opacity: .25;
+      transition: opacity .4s, border-color .4s, background .4s;
+    }
+    .arch-node.lit { opacity: 1; border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.04); }
+    .arch-step {
+      display: block; font-family: var(--mono); font-size: .625rem;
+      color: var(--muted); margin-bottom: .25rem;
+    }
+    .arch-node.lit .arch-step { color: var(--cyan); }
+    .arch-name { display: block; font-size: .8125rem; font-weight: 600; }
+    .arch-row-arrow {
+      text-align: center; padding: .5rem 0;
+      font-family: var(--mono); font-size: .75rem; color: var(--border);
+    }
+    .arch-row-hint {
+      display: flex; justify-content: space-between;
+      font-family: var(--mono); font-size: .625rem; color: var(--border); padding: .25rem .5rem;
+    }
+    .arch-internet {
+      text-align: center; margin-top: 1.5rem;
+      font-family: var(--mono); font-size: .8125rem; color: var(--muted); opacity: .4;
+    }
+    .arch-x { color: var(--red); font-weight: 700; margin-right: .375rem; }
+
+    /* ── Self-host ──────────────────────────────────────── */
+    .selfhost-section { padding: 6rem 0; }
+    .selfhost-section h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: .75rem; }
+    .selfhost-sub { color: var(--muted); font-size: .9375rem; margin-bottom: 2rem; }
+    .code-block {
+      position: relative; background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .code-block-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .code-block-title { font-family: var(--mono); font-size: .6875rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .copy-btn {
+      font-family: var(--mono); font-size: .6875rem; padding: .25rem .625rem;
+      border: 1px solid var(--border); border-radius: 4px;
+      background: transparent; color: var(--muted); cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+    .copy-btn:hover { color: var(--text); border-color: var(--muted); }
+    .code-block pre {
+      padding: 1.25rem 1.5rem; font-family: var(--mono); font-size: .8125rem;
+      line-height: 1.8; overflow-x: auto; white-space: pre; color: var(--text);
+    }
+    .code-block .comment { color: var(--muted); }
+    .selfhost-buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+    .selfhost-note {
+      margin-top: 1.5rem; font-family: var(--mono); font-size: .75rem; color: var(--muted);
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    .footer {
+      padding: 3rem 0; border-top: 1px solid var(--border);
+      font-size: .875rem; color: var(--muted);
+    }
+    .footer .container {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-left { display: flex; align-items: center; gap: 1rem; }
+    .footer-wm { color: var(--text); font-weight: 700; font-size: 1rem; }
+    .footer-tag { font-size: .8125rem; }
+    .footer a { color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer a:hover { color: var(--text); }
+    .footer-right { font-family: var(--mono); font-size: .75rem; }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 799px) {
+      .nav-links { display: none; }
+      .hero { padding: 5rem 0 3rem; }
+      .chain-blocks { flex-direction: column; }
+      .chain-block::after { content: '↓'; right: 50%; top: auto; bottom: -.75rem; transform: translate(50%, 50%); }
+      .chain-block:last-child::after { display: none; }
+      .features-section { min-height: auto; padding-top: 4rem; }
+      .features-nav { display: none; }
+      .features-wrap { flex-direction: column; gap: 0; }
+      .features-stage { position: static; height: auto; }
+      .fp {
+        position: static; opacity: 1; filter: none; pointer-events: auto;
+        margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border);
+      }
+      .fp:last-child { border-bottom: none; }
+      .fp-mobile-head { display: block; margin-bottom: 1rem; }
+      .fp-mobile-num { font-family: var(--mono); font-size: .6875rem; color: var(--muted); }
+      .fp-mobile-name { font-size: 1.125rem; font-weight: 600; }
+      .arch-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-row-hint { display: none; }
+    }
+    @media (max-width: 479px) {
+      .hero h1 { font-size: 2rem; }
+      .arch-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    }
+
+    /* ── Reduced motion ─────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-line > span { animation: none; transform: none; }
+      .hero-sub { animation: none; opacity: 1; transform: none; }
+      .fp { transition: none; }
+      .arch-node { transition: none; }
+      .chain-block { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────────── -->
+  <nav class="nav" role="navigation" aria-label="Main">
+    <div class="container">
+      <a href="#" class="nav-wordmark">Certivane</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#selfhost">Self-host</a></li>
+        </ul>
+        <a href="#" class="btn-nav-gh" id="nav-gh">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────── -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <h1>
+        <span class="hero-line"><span>Sovereign AI.</span></span>
+        <span class="hero-line"><span class="gradient-text">Verified locally.</span></span>
+      </h1>
+      <p class="hero-sub tagline">Trusted by design.</p>
+      <p class="hero-sub desc">A self-hosted AI workbench that runs language models entirely on your hardware. Every answer is verified against your knowledge base, approved by a human, and recorded in a tamper-proof audit chain.</p>
+      <div class="hero-sub hero-buttons">
+        <a href="#" class="btn-primary" id="hero-gh">View on GitHub</a>
+        <a href="#" class="btn-outline" id="hero-demo">Try the demo</a>
+      </div>
+
+      <!-- Chain widget -->
+      <div class="hero-sub chain-widget" aria-label="Interactive hash-chain demo">
+        <div class="chain-header">
+          <span class="chain-title">Audit chain demo</span>
+          <span class="chain-status valid" id="chain-status">
+            <span class="chain-status-dot"></span>
+            <span id="chain-status-text">Computing…</span>
+          </span>
+        </div>
+        <div class="chain-blocks" id="chain-blocks"></div>
+        <div class="chain-controls">
+          <button class="chain-btn" id="btn-tamper" type="button">Tamper with block 2</button>
+          <button class="chain-btn" id="btn-reset" type="button">Reset chain</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ─────────────────────────────────────── -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <p class="features-heading">Capabilities</p>
+      <div class="features-wrap">
+        <nav class="features-nav" aria-label="Feature list">
+          <ul class="fn-list" id="fn-list"></ul>
+        </nav>
+        <div class="features-stage" id="features-stage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Architecture ─────────────────────────────────── -->
+  <section id="architecture" class="arch-section">
+    <div class="container">
+      <h2>How a single answer flows</h2>
+      <p class="arch-sub">Every component runs inside your network. Nothing reaches the public internet.</p>
+      <div class="arch-boundary">
+        <span class="arch-boundary-label">Your network</span>
+        <div class="arch-grid" id="arch-grid"></div>
+        <div class="arch-row-hint"><span>request →</span><span>← response</span></div>
+      </div>
+      <p class="arch-internet"><span class="arch-x">✗</span> No connection to the public internet</p>
+    </div>
+  </section>
+
+  <!-- ── Self-host ────────────────────────────────────── -->
+  <section id="selfhost" class="selfhost-section">
+    <div class="container">
+      <h2>Self-host in three commands</h2>
+      <p class="selfhost-sub">Docker, 8 GB RAM, CPU-only. No GPU required.</p>
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-title">Terminal</span>
+          <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+        </div>
+        <pre id="selfhost-code"></pre>
+      </div>
+      <div class="selfhost-buttons">
+        <a href="#" class="btn-primary" id="sh-gh">View on GitHub</a>
+        <a href="#" class="btn-outline" id="sh-demo">Try the demo</a>
+      </div>
+      <p class="selfhost-note">CPU-only by default. GPU acceleration is optional.</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-left">
+        <span class="footer-wm">Certivane</span>
+        <span class="footer-tag">Sovereign AI. Verified locally. Trusted by design.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#" id="footer-gh">GitHub</a>
+        <span style="margin: 0 .5rem; color: var(--border);">·</span>
+        <span>Built to run offline.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Constants — edit these ──────────────────────────── */
+    const REPO_URL = 'https://github.com/user/certivane';   // ← your GitHub URL
+    const DEMO_URL = 'https://demo.certivane.dev';           // ← your demo URL
+
+    const CHAIN_DEFAULTS = [
+      { label: 'Question asked',   content: 'What is the maintenance schedule for Unit 7?' },
+      { label: 'Answer verified',  content: 'Every 90 days per SOP-4.2.1' },
+      { label: 'Human approved',   content: 'Reviewed by ops_lead_3' },
+      { label: 'Report exported',  content: 'PDF with provenance seal generated' },
+    ];
+
+    const FEATURES = [
+      { num: '01', name: 'Zero-Egress Inference',       title: 'Zero-Egress Local Inference',
+        desc: 'Ollama runs entirely on your machine. Docker\'s internal-only network ensures nothing leaves your perimeter — not a single packet.' },
+      { num: '02', name: 'Parallel Fusion Retrieval',    title: 'Parallel Fusion Retrieval',
+        desc: 'Keyword search over OKF knowledge files and pgvector embedding search run simultaneously. A trust-boosted re-ranker merges them into one ranked context.' },
+      { num: '03', name: 'Deterministic Verification',   title: 'Deterministic Verification Engine',
+        desc: 'Pluggable rules check every AI output before a human sees it. Grounding overlap, trust levels, and citation validity — deterministic, not probabilistic.' },
+      { num: '04', name: 'Tamper-Proof Audit',           title: 'Tamper-Proof Audit Ledger',
+        desc: 'Every event is SHA-256 hash-chained. Database triggers block row edits and deletes. An advisory lock serializes writes so chains never fork.' },
+      { num: '05', name: 'Self-Authenticating Export',   title: 'Self-Authenticating Document Export',
+        desc: 'PDF, DOCX, JSON, and CSV reports embed a cryptographic provenance block — task, model, sources, verification status, and the audit hash — for offline verification.' },
+    ];
+
+    const PANELS = [
+      `<span class="hi-muted">$ docker network inspect certivane_internal</span>
+  "Internal": <span class="hi-green">true</span>,
+  "Ingress":  <span class="hi-red">false</span>
+
+<span class="hi-muted">$ netstat -an | grep ESTABLISHED | grep -v 127.0.0.1</span>
+  <span class="hi-muted">(no results)</span>
+
+  outbound_packets: <span class="hi-green">0</span>
+  network:          <span class="hi-green">air-gapped ✓</span>`,
+
+      `<span class="hi-muted">OKF keyword search         pgvector cosine</span>
+<span class="hi-muted">─────────────────         ───────────────</span>
+  sop-4.2.1    0.91         sop-4.2.1  0.88
+  maint-7      0.84         safety-12  0.71
+<span class="hi-muted">        │                         │</span>
+<span class="hi-muted">        └────── Fused & re-ranked ┘</span>
+
+  <span class="hi-muted">#  chunk        score  source  trust</span>
+  1  sop-4.2.1   <span class="hi-green"> 0.94</span>   both    <span class="hi-green">VERIFIED ✓</span>
+  2  maint-7     <span class="hi-cyan"> 0.87</span>   okf     <span class="hi-cyan">HIGH</span>
+  3  safety-12   <span class="hi-muted"> 0.71</span>   rag     MEDIUM`,
+
+      `<span class="hi-muted">Verification Engine · 3 rules loaded</span>
+
+  <span class="hi-green">✓ PASS</span>  grounding_check
+          85% token overlap with verified sources
+
+  <span class="hi-green">✓ PASS</span>  trust_level_check
+          0/3 retrieved chunks below threshold
+
+  <span class="hi-red">✗ FAIL</span>  citation_check
+          "report-q3.pdf" not in knowledge base
+
+  Result: <span class="hi-red">FLAGGED</span> · requires human override`,
+
+      `<span class="hi-muted">Audit chain · org: acme · 1,247 entries</span>
+
+  ┌─ entry 1245 ────────────────────────
+  │ event:     VERIFY
+  │ actor:     system
+  │ prev_hash: <span class="hi-muted">7a3f…c891</span>
+  │ hash:      <span class="hi-cyan">b58a…2c77</span>
+  ├─ entry 1246 ────────────────────────
+  │ event:     REVIEW_APPROVE
+  │ actor:     ops_lead_3
+  │ prev_hash: <span class="hi-cyan">b58a…2c77</span>
+  │ hash:      <span class="hi-green">f193…aa08</span>
+  └─────────────────────────────────────
+
+  <span class="hi-muted">$ curl /audit/verify</span>
+  { "valid": <span class="hi-green">true</span>, "entries_checked": 1247 }`,
+
+      `┌─────────────────────────────────────┐
+│  <span class="hi-cyan">CERTIVANE</span> · Verified Report        │
+│  ─────────────────────────────────  │
+│  Task: Maintenance schedule Unit 7  │
+│  Org:  acme-corp                    │
+│  Date: 2026-11-05T14:06:12Z        │
+│                                     │
+│  <span class="hi-muted">── Cryptographic Provenance ──────</span> │
+│  audit_hash: <span class="hi-green">f193…aa08</span>            │
+│  model:      llama3.2 (local)       │
+│  verified:   <span class="hi-green">PASS · 3/3 rules</span>       │
+│  reviewed:   <span class="hi-green">APPROVED</span> by ops_lead_3 │
+│                                     │
+│  <span class="hi-green">✓</span> /audit/verify?h=f193aa08        │
+└─────────────────────────────────────┘`,
+    ];
+
+    const ARCH_NODES = [
+      // Row 1: left-to-right
+      { step: 1, name: 'Browser UI' },
+      { step: 2, name: 'API Server' },
+      { step: 3, name: 'Retrieval' },
+      { step: 4, name: 'Ollama (LLM)' },
+      // Row 2: visually reversed so flow snakes back
+      { step: 8, name: 'Audit Ledger' },
+      { step: 7, name: 'Export' },
+      { step: 6, name: 'Approval Queue' },
+      { step: 5, name: 'Verification' },
+    ];
+
+    const SELFHOST_CODE = `<span class="comment"># Clone and configure</span>
+git clone ${REPO_URL}
+cd certivane
+cp .env.example .env          <span class="comment"># set POSTGRES_PASSWORD, JWT_SECRET_KEY</span>
+
+<span class="comment"># Launch — CPU-only, no GPU required</span>
+docker compose up -d
+
+<span class="comment"># Bootstrap the first organisation and demo users</span>
+docker compose exec backend python scripts/bootstrap.py`;
+
+    /* ── SHA-256 helper ─────────────────────────────────── */
+    async function sha256(text) {
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch {
+        // ponytail: fallback for non-secure contexts; fine for a demo widget
+        let h = 0x811c9dc5;
+        for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+        return (h >>> 0).toString(16).padStart(8, '0').repeat(8);
+      }
+    }
+
+    /* ── Chain widget ───────────────────────────────────── */
+    let originalHashes = [];
+    let currentContents = CHAIN_DEFAULTS.map(b => b.content);
+    let currentHashes = [];
+    let chainBreakIndex = -1;
+
+    async function computeChain(contents) {
+      const hashes = [];
+      let prev = '0'.repeat(64);
+      for (const c of contents) {
+        const h = await sha256(prev + c);
+        hashes.push(h);
+        prev = h;
+      }
+      return hashes;
+    }
+
+    function renderChainBlocks() {
+      const wrap = document.getElementById('chain-blocks');
+      wrap.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const broken = chainBreakIndex !== -1 && i >= chainBreakIndex;
+        const cls = broken ? 'broken' : 'valid';
+        const badge = broken ? 'BROKEN' : 'VALID';
+        const hash = currentHashes[i] || '';
+
+        const el = document.createElement('div');
+        el.className = `chain-block ${cls}`;
+        el.innerHTML = `
+          <div class="cb-top">
+            <span class="cb-label">${CHAIN_DEFAULTS[i].label}</span>
+            <span class="cb-badge">${badge}</span>
+          </div>
+          <div class="cb-content" contenteditable="true" role="textbox"
+               aria-label="Block ${i + 1}: ${CHAIN_DEFAULTS[i].label}"
+               data-index="${i}">${currentContents[i]}</div>
+          <div class="cb-hash">#${hash.slice(0, 16)}</div>`;
+        wrap.appendChild(el);
+
+        el.querySelector('.cb-content').addEventListener('input', onChainEdit);
+      }
+      updateChainStatus();
+    }
+
+    function updateChainStatus() {
+      const el = document.getElementById('chain-status');
+      const txt = document.getElementById('chain-status-text');
+      if (chainBreakIndex === -1) {
+        el.className = 'chain-status valid';
+        txt.textContent = 'Chain valid · 4/4 blocks verified';
+      } else {
+        el.className = 'chain-status broken';
+        txt.textContent = `Chain broken at block ${chainBreakIndex + 1}`;
+      }
+    }
+
+    async function onChainEdit(e) {
+      const i = +e.target.dataset.index;
+      currentContents[i] = e.target.textContent;
+      currentHashes = await computeChain(currentContents);
+      chainBreakIndex = -1;
+      for (let j = 0; j < 4; j++) {
+        if (currentHashes[j] !== originalHashes[j]) { chainBreakIndex = j; break; }
+      }
+      renderChainBlocks();
+      // restore caret to edited block
+      const content = document.querySelector(`.cb-content[data-index="${i}"]`);
+      if (content) { content.focus(); placeCaretAtEnd(content); }
+    }
+
+    function placeCaretAtEnd(el) {
+      const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+
+    async function tamperBlock(n) {
+      currentContents[n] = 'TAMPERED DATA ✗';
+      currentHashes = await computeChain(currentContents);
+      chainBreakIndex = -1;
+      for (let j = 0; j < 4; j++) {
+        if (currentHashes[j] !== originalHashes[j]) { chainBreakIndex = j; break; }
+      }
+      renderChainBlocks();
+    }
+
+    async function resetChain() {
+      currentContents = CHAIN_DEFAULTS.map(b => b.content);
+      currentHashes = [...originalHashes];
+      chainBreakIndex = -1;
+      renderChainBlocks();
+    }
+
+    /* ── Features ───────────────────────────────────────── */
+    let activeFeature = 0;
+
+    function buildFeatures() {
+      const navList = document.getElementById('fn-list');
+      const stage = document.getElementById('features-stage');
+      FEATURES.forEach((f, i) => {
+        // Nav item
+        const li = document.createElement('li');
+        li.className = 'fn-item' + (i === 0 ? ' active' : '');
+        li.dataset.index = i;
+        li.innerHTML = `<span class="fn-num">${f.num}</span><span class="fn-name">${f.name}<span class="fn-check"> ✓</span></span>`;
+        li.addEventListener('click', () => scrollToFeature(i));
+        navList.appendChild(li);
+        // Panel
+        const panel = document.createElement('div');
+        panel.className = 'fp' + (i === 0 ? ' active' : '');
+        panel.dataset.index = i;
+        panel.innerHTML = `
+          <div class="fp-mobile-head"><span class="fp-mobile-num">${f.num}</span><span class="fp-mobile-name">${f.name}</span></div>
+          <h3>${f.title}</h3>
+          <p class="fp-desc">${f.desc}</p>
+          <div class="fp-code">${PANELS[i]}</div>`;
+        stage.appendChild(panel);
+      });
+    }
+
+    function scrollToFeature(i) {
+      const section = document.getElementById('features');
+      const total = section.offsetHeight - window.innerHeight;
+      const targetY = section.offsetTop + (i / 5) * total;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+
+    function updateFeatures() {
+      if (window.innerWidth < 800) return; // stacked on mobile
+      const section = document.getElementById('features');
+      const rect = section.getBoundingClientRect();
+      const total = section.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const progress = Math.max(0, Math.min(1, -rect.top / total));
+      const idx = Math.min(4, Math.floor(progress * 5));
+      if (idx === activeFeature) return;
+      activeFeature = idx;
+
+      document.querySelectorAll('.fn-item').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+        el.classList.toggle('done', i < idx);
+      });
+      document.querySelectorAll('.fp').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+    }
+
+    /* ── Architecture ───────────────────────────────────── */
+    let archAnimated = false;
+
+    function buildArch() {
+      const grid = document.getElementById('arch-grid');
+      ARCH_NODES.forEach(n => {
+        const el = document.createElement('div');
+        el.className = 'arch-node';
+        el.dataset.step = n.step;
+        el.innerHTML = `<span class="arch-step">${String(n.step).padStart(2, '0')}</span><span class="arch-name">${n.name}</span>`;
+        grid.appendChild(el);
+      });
+    }
+
+    function animateArch() {
+      if (archAnimated) return;
+      archAnimated = true;
+      const nodes = [...document.querySelectorAll('.arch-node')].sort((a, b) => +a.dataset.step - +b.dataset.step);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      nodes.forEach((n, i) => {
+        if (reducedMotion) { n.classList.add('lit'); return; }
+        setTimeout(() => n.classList.add('lit'), i * 180);
+      });
+    }
+
+    /* ── Self-host ──────────────────────────────────────── */
+    function buildSelfhost() {
+      document.getElementById('selfhost-code').innerHTML = SELFHOST_CODE;
+    }
+
+    async function copyCode() {
+      const raw = document.getElementById('selfhost-code').textContent;
+      try {
+        await navigator.clipboard.writeText(raw);
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      } catch { /* clipboard blocked — silent */ }
+    }
+
+    /* ── Links ──────────────────────────────────────────── */
+    function wireLinks() {
+      ['nav-gh', 'hero-gh', 'sh-gh', 'footer-gh'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = REPO_URL;
+      });
+      ['hero-demo', 'sh-demo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = DEMO_URL;
+      });
+    }
+
+    /* ── Nav active state ───────────────────────────────── */
+    function updateNav() {
+      const sections = ['features', 'architecture', 'selfhost'];
+      let current = '';
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = id;
+      }
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }
+
+    /* ── Scroll loop ────────────────────────────────────── */
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateFeatures();
+        updateNav();
+        ticking = false;
+      });
+    }
+
+    /* ── Init ───────────────────────────────────────────── */
+    async function init() {
+      wireLinks();
+      buildFeatures();
+      buildArch();
+      buildSelfhost();
+
+      // Chain
+      originalHashes = await computeChain(currentContents);
+      currentHashes = [...originalHashes];
+      renderChainBlocks();
+
+      // Events
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.getElementById('btn-tamper').addEventListener('click', () => tamperBlock(1));
+      document.getElementById('btn-reset').addEventListener('click', resetChain);
+      document.getElementById('copy-btn').addEventListener('click', copyCode);
+
+      // Arch observer
+      const archObs = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) animateArch();
+      }, { threshold: 0.25 });
+      archObs.observe(document.getElementById('architecture'));
+
+      // Initial state
+      updateFeatures();
+      updateNav();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

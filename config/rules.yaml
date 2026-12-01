@@ -1,0 +1,19 @@
+﻿# Certivane — Verification Rules Registry
+# Each rule is a Python class implementing BaseRule.check(output, context) -> VerificationResult
+# Rules run in sequence. A single FAIL marks the output as FAILED.
+
+rules:
+  - id: grounding_check
+    class: app.verification.rules.grounding.GroundingCheckRule
+    enabled: true
+    description: "Flags agent outputs that reference claims not found in any verified OKF file."
+
+  - id: trust_level_check
+    class: app.verification.rules.trust_level.TrustLevelRule
+    enabled: true
+    description: "Ensures agent outputs only cite sources with sufficient trust_level."
+
+  - id: source_validity_check
+    class: app.verification.rules.source_validity.SourceValidityRule
+    enabled: true
+    description: "Validates that all cited source_file references exist in the OKF bundle."

@@ -1,0 +1,12 @@
+﻿# Certivane — Registered Agent Tools
+# Agents may only call tools listed here. Per-org overrides are supported.
+# AGENT-05: Agents may not call any tool not registered here.
+
+tools:
+  - id: knowledge_search
+    description: "Search the organisation's knowledge base via the fusion retrieval router."
+    enabled: true
+
+  - id: image_analysis
+    description: "Analyse an image using Moondream vision model."
+    enabled: true
